@@ -48,39 +48,41 @@ end
 
 
 
--- local monitors = get_monitors()
 apply_invariant({
   biluka = function()
-    local mon1 = "DP-3"
+    local mon1 = "DP-2"
     local mon2 = "HDMI-A-1"
     hl.monitor({
       output   = mon1,
       mode     = "1920x1080@280.00",
-      position = "1080x0",
+      -- position = "1080x0",
+      position = "0x0",
+      bitdepth = 10,
+      cm       = "dcip3",
       scale    = 1.0,
     })
 
-    hl.monitor({
-      output    = mon2,
-      mode      = "1920x1080@280.00",
-      position  = "0x0",
-      transform = 3,
-      scale     = 1.0,
-    })
-
-    for i = 1, 9 do
-      hl.workspace_rule({
-        workspace = tostring(i),
-        monitor = mon1,
-        default = i == 1,
-      })
-    end
-
-    hl.workspace_rule({
-      workspace = "11",
-      monitor = mon2,
-      default = true,
-    })
+    -- hl.monitor({
+    --   output    = mon2,
+    --   mode      = "1920x1080@280.00",
+    --   position  = "0x0",
+    --   transform = 3,
+    --   scale     = 1.0,
+    -- })
+    --
+    -- for i = 1, 9 do
+    --   hl.workspace_rule({
+    --     workspace = tostring(i),
+    --     monitor = mon1,
+    --     default = i == 1,
+    --   })
+    -- end
+    --
+    -- hl.workspace_rule({
+    --   workspace = "11",
+    --   monitor = mon2,
+    --   default = true,
+    -- })
   end,
   pavi = function()
     hl.monitor({
@@ -143,7 +145,7 @@ local lock        = "noctalia msg session lock"
 hl.on("hyprland.start", function()
   hl.exec_cmd("nm-applet")
   hl.exec_cmd("kdeconnect-indicator")
-  hl.exec_cmd("hyprsunset -g 100 -t 5000")
+  -- hl.exec_cmd("hyprsunset -g 100 -t 5000")
   -- hl.exec_cmd("hyprpaper")
   hl.exec_cmd("noctalia")
   hl.exec_cmd("gnome-keyring-daemon --start --components=pkcs11,secrets,ssh")
@@ -181,7 +183,7 @@ hl.config({
   },
   decoration = {
     rounding         = 0,
-    rounding_power   = 0,
+    rounding_power   = 1.0,
     active_opacity   = 1.0,
     inactive_opacity = 1.0,
     shadow           = { enabled = false },
@@ -198,13 +200,17 @@ hl.config({
     new_status = "master",
   },
   misc = {
-    force_default_wallpaper = 0,
-    disable_hyprland_logo   = true,
+    force_default_wallpaper  = 0,
+    disable_hyprland_logo    = true,
     disable_splash_rendering = true,
-    focus_on_activate       = false,
+    focus_on_activate        = false,
   },
   binds = {
     workspace_back_and_forth = false,
+  },
+  render = {
+    cm_sdr_eotf = "srgb",
+    cm_auto_hdr = 0
   },
 })
 

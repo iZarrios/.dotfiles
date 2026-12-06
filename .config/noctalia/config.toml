@@ -155,6 +155,9 @@ temperature_night = 4000
 [location]
 auto_locate = false
 address = "Toronto, ON"
+custom_schedule = true
+sunset = "20:00"
+sunrise = "07:00"
 
 [idle.behavior.lock]
 timeout = 660
