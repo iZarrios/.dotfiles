@@ -6,7 +6,7 @@ vim.lsp.enable({
     "ruff",
     "ty",
     "rust_analyzer",
-    -- "ts_ls",
+    "ts_ls",
 })
 
 
