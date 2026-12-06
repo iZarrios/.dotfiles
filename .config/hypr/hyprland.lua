@@ -145,7 +145,7 @@ local lock        = "noctalia msg session lock"
 hl.on("hyprland.start", function()
   hl.exec_cmd("nm-applet")
   hl.exec_cmd("kdeconnect-indicator")
-  -- hl.exec_cmd("hyprsunset -g 100 -t 5000")
+  hl.exec_cmd("hyprsunset -g 100 -t 5000")
   -- hl.exec_cmd("hyprpaper")
   hl.exec_cmd("noctalia")
   hl.exec_cmd("gnome-keyring-daemon --start --components=pkcs11,secrets,ssh")
